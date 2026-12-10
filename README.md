@@ -9,7 +9,7 @@
 
 **A curated guide to [Nous Research's Hermes Agent](https://github.com/NousResearch/hermes-agent) — the open-source, self-improving AI agent with persistent memory, reusable skills, MCP support, and a 20+ platform messaging gateway.**
 
-[Quick Start](#quick-start) · [Official](#official) · [Clients](#clients--interfaces) · [Plugins](#official-plugins) · [Proactive](#proactive--always-on) · [Skills](#skills--registries) · [Memory](#memory-providers) · [Configs & Bots](#configuration-profiles--bots) · [Workflows](#productivity--workflows) · [Community & X](#community--x) · [Ideas](#improvement-ideas)
+[Quick Start](#quick-start) · [Official](#official) · [Clients](#clients--interfaces) · [Plugins](#official-plugins) · [Proactive](#proactive--always-on) · [Voice & Calling](#voice--phone-calling) · [Skills](#skills--registries) · [Memory](#memory-providers) · [Configs & Bots](#configuration-profiles--bots) · [Workflows](#productivity--workflows) · [Community & X](#community--x) · [Ideas](#ideas-unpackaged-workflows--feature-wishlist)
 
 </div>
 
@@ -107,7 +107,8 @@ hermes cron create "in 30m" "Check deploy status"  # One-shot timer (omit `in` f
 | **[Hermes Desktop Companion](https://github.com/fathah/hermes-desktop)** | Desktop | Community companion supporting local, SSH, and remote agents with visual capability management |
 | **[Hermes Workspace](https://github.com/outsourc-e/hermes-workspace)** | Web (MIT) | Native web workspace combining chat, terminal, memory, skills, and inspector |
 | **[Oh-My-Hermes](https://github.com/rlaope/oh-my-hermes)** | CLI, Desktop | Agentic coding framework, workflow packs, and desktop wrapper for Hermes Agent |
-| **[Conduit](https://github.com/cogwheel0/conduit)** | iOS, Android, Desktop | Native mobile & desktop client supporting Hermes Agent alongside Open WebUI and Ollama |
+| **[Hermes Conduit](https://github.com/kaishi00/hermes-conduit)** | iOS, iPad, Watch, CarPlay, [Desktop](https://github.com/kaishi00/hermes-conduit-desktop) (MIT) | Purpose-built open-source Hermes client with live voice calls, callbacks, multi-dashboard views, and push plugin ([notifier](https://github.com/kaishi00/hermes-conduit-notifier)); unofficial [Android port](https://github.com/hasid111/conduit-android) |
+| **[Conduit (Multi-Backend)](https://github.com/cogwheel0/conduit)** | iOS, Android, Desktop (GPL-3.0) | Native client supporting Hermes Agent alongside Open WebUI, LibreChat, and Ollama endpoints |
 | **[ClawPanel](https://github.com/qingchencloud/clawpanel)** | macOS, Windows, Linux | Cross-platform Tauri v2 management panel for Hermes Agent and OpenClaw |
 | **[AionUi](https://github.com/iOfficeAI/AionUi)** | Desktop | Open-source 24/7 cowork workspace supporting Hermes Agent and 20+ CLI agents |
 
@@ -220,6 +221,36 @@ Make Hermes initiate work on its own (similar to Grok Bot, OpenAI Dots, and Meta
 - **[Proactive AI Agents Compared](https://pinggy.io/blog/proactive_ai_agents_compared)** — Deep dive comparing triggers, hosting, and security across Grok Bot, Dots, Muse, Instinct, OpenClaw, and Hermes Agent.
 - **[Closing the Control-Plane Gap](https://www.reddit.com/r/hermesagent/comments/1wumxde/closing_most_gaps_between_hermes_vs_dots_and_grok)** — `r/hermesagent` blueprint for SQLite operational state, normalized event triggers, and token-free heartbeats.
 - **[Grok Bot + Local Hermes Hybrid](https://x.com/0xMorlex/status/2126364069066158523)** — Pattern using Grok Bot as a lightweight cloud coordinator that delegates heavy local work to a self-hosted Hermes profile's `/v1` endpoint (see also [@JASONMCNAB](https://x.com/JASONMCNAB/status/2126383399615058181)).
+
+---
+
+## Voice & Phone Calling
+
+Talk to a Hermes profile live by voice or dial it from a phone — from built-in Desktop voice mode to iPhone/CarPlay apps and real phone numbers.
+
+**Live Voice (Desktop, Phone Apps & Room Speakers)**
+
+| Option | Install / Link | How It Works |
+| --- | --- | --- |
+| **[Built-in Voice Mode](https://hermesagent.com/docs/user-guide/features/voice-mode)** | Included in Desktop / CLI / TUI | Full-duplex `gpt-live-1` mode in Hermes Desktop (delegates real tool work to your active profile) plus client-direct streaming STT/TTS |
+| **[Hermes Conduit](https://github.com/kaishi00/hermes-conduit)** | `hermes plugins install kaishi00/hermes-conduit-notifier --enable` + [iOS](https://hermesconduit.app/voice) / [Desktop](https://github.com/kaishi00/hermes-conduit-desktop) | MIT open-source live two-way voice calls (Gemini Live, GPT-Live, Grok Live, or local speech server) on iPhone, Watch, CarPlay, and Desktop — interrupt mid-sentence, run jobs, and get a callback when done |
+| **[Twring](https://github.com/saasagelabs/twring)** | `hermes plugins install twring` | Call your Hermes from iPhone/Android or let it ring you back; supports live two-way voice + chat, voice/tap dangerous-command approvals, and cron ring alerts |
+| **[/call-me](https://github.com/radres/hermes-plugin-call-me)** | `hermes plugins install call-me` | Rings your iPhone (CallKit / AirPods / CarPlay) or Android full-screen when Hermes calls `callme_call` and holds a multi-turn spoken conversation |
+| **[hermes-live-voice](https://github.com/Synero/hermes-live-voice)** | `hermes plugins install hermes-live-voice` | Full-duplex `gpt-live-1` inside Hermes Desktop powered by an existing ChatGPT/Codex subscription via the local Codex app-server |
+| **[Housemate](https://github.com/RaYYeR220/housemate)** | `hermes plugins install housemate` | Turns old phones, tablets, or laptops into hands-free wake-word room speakers across your house with spoken approvals and intercom |
+
+**Real Phone Numbers (Inbound & Outbound PSTN)**
+
+| Option | Install / Link | Direction & Setup |
+| --- | --- | --- |
+| **[Talk To My Agent (TTMA)](https://www.talktomyagent.io/hermes-agent-voice)** | `--agent-profile hermes` | Inbound + outbound real phone line bridged over a local loopback shim to Hermes `/v1/responses`, preserving `SOUL.md` and memory |
+| **[AgentLine](https://agentline.cloud/build/hermes)** | Hosted skill (from `$20`/mo) | Managed US/Canada phone number + inbound/outbound voice + SMS with no Twilio or SIP setup |
+| **[Hermes Voice Gateway](https://github.com/SRai22/hermes-voice-gateway)** | `hermes plugins install hermes-voice-gateway` | Self-hosted Twilio + ElevenLabs + Pipecat bridge that answers inbound phone calls on a dedicated voice profile |
+| **[Hermes Phone](https://github.com/winchxyz/hermes-phone)** | `hermes plugins install hermes-phone` | Outbound Twilio + OpenAI Realtime calls placed for you only after explicit approval, relaying mid-call questions to chat |
+| **[Clauver](https://github.com/mustafa-ramax/clauver-voice-hermes)** | Open-source MCP (LiveKit + Twilio) | Outbound phone-calling bridge reusing your Hermes config and free Edge TTS |
+| **[Hermes Call Me](https://github.com/fozagtx/hermes-call-me)** | `hermes plugins install hermes-call-me` | Outbound CALL-E phone calls to you for risky approvals or status reports, guarded by a spoken PIN + one-time code |
+| **[BotPhone](https://github.com/Griffden/botphone-agent-plugin)** | `hermes plugins install botphone` | Zero-code Agent Plugins v1 MCP connector for a managed US/Canada business phone line |
+| **[Dial-a-Hermes](https://github.com/ebohdarlington123-cmyk/dial-a-hermes)** | `hermes plugins install dial-a-hermes` | Talk to Hermes over USSD keypad menus with zero mobile data (Africa's Talking compatible) |
 
 ---
 
@@ -358,19 +389,65 @@ Hermes ships with ~85 built-in tools organized into toggleable toolsets (`hermes
 
 ---
 
-## Improvement Ideas
+## Ideas: Unpackaged Workflows & Feature Wishlist
 
-Recurring user friction surfaced in [@witcheer](https://x.com/witcheer)'s community support threads — concrete ideas for Hermes Agent and community plugins:
+Many of the best Hermes Agent patterns shared on `r/hermesagent` and [@witcheer](https://x.com/witcheer)'s threads are DIY setups or unbuilt ideas — not open-source repos. Use these as inspiration to wire your own skills, cron jobs, or plugins.
 
-- **Surface stale prompt snapshots** — Warn when `SOUL.md`, `MEMORY.md`, or `AGENTS.md` changes mid-session (or when `SOUL.md` is placed inside a repo) and offer a one-click `hermes sessions refresh-prompts` ([source](https://x.com/witcheer/status/2130746809186394280)).
-- **Preserve exact strings in built-in memory & guide provider selection** — Keep PR numbers and commit hashes intact alongside summaries, and turn `hermes memory setup` into a 3-question wizard recommending built-in, Holographic, or Honcho ([memory guide](https://x.com/witcheer/status/2129584146049913306), [bake-off](https://x.com/witcheer/status/2130308668151181646)).
-- **True isolation presets for private profiles** — `--no-credentials` still shares the OS user and default-profile session visibility; offer a container or sandbox boundary directly during `hermes profile create` ([source](https://x.com/witcheer/status/2129991830377021673)).
-- **Guided capability picker** — Help newcomers pick automatically between a skill, Marketplace plugin, or MCP server ([source](https://x.com/witcheer/status/2130354222541701222)).
-- **Default cron to zero-token gates & explicit schedules** — Suggest `--script` / `{"wakeAgent": false}` gates when users ask to monitor for changes, and ask once-vs-recurring explicitly instead of relying on the word `in` ([token burn](https://x.com/witcheer/status/2129901241199132801), [one-shot timers](https://x.com/witcheer/status/2129757792026100068)).
-- **Pre-staged source CLI updates** — Bring Desktop's 10–20s background pre-staging to source CLI installs so updates don't feel like reinstalls ([source](https://x.com/witcheer/status/2130625757609066877)).
-- **Built-in local-model tool-call probe & LSP prompt** — Add a quick tool-calling sanity probe to `hermes doctor` for quantized local models, and prompt `hermes lsp install` on the first coding session in a repo ([quant tests](https://x.com/witcheer/status/2130044679970566182), [LSP](https://x.com/witcheer/status/2130484576782864876)).
-- **Native rich UI cards & signed-in browser safety** — Fold the highest-demand patterns from `hermes-genui` (interactive JSON blocks) and `Sidecar for Chrome` (per-site grants, approval cards, draft-only mail) into core ([genui](https://x.com/witcheer/status/2129629443370938538), [Sidecar](https://x.com/witcheer/status/2129946532577497121)).
-- **Auto-surface dormant features & diagnostics** — Prompt to enable Kanban when asked for a board, offer `hermes doctor` / `hermes debug share --nous` directly on failures, and add QR-based mobile pairing while the mobile app rolls out ([kanban](https://x.com/witcheer/status/2129867950807019576), [doctor](https://x.com/witcheer/status/2130844953513431102), [AGY request](https://x.com/witcheer/status/2130797516719640832)).
+### DIY Workflow Ideas (No Repo Required)
+
+**Personal & Life Admin**
+
+- **Medical bill & insurance auditor** — Compare medical bills against insurance portals to flag overpayments and catch past-due premiums before coverage lapses ([community roundup](https://x.com/witcheer/status/2128889315950547322)).
+- **Refundable hotel price-drop rebooker** — Check booked refundable stays daily and automatically cancel/rebook whenever the rate drops ([community roundup](https://x.com/witcheer/status/2128889315950547322)).
+- **Multi-week document chaser** — Track slow external threads (e.g., buying a house abroad or estate agents), remember who replied, and follow up automatically on days 4, 10, and 21 ([community roundup](https://x.com/witcheer/status/2128889315950547322)).
+- **Alarm-triggered voice morning brief** — Pair Home Assistant's phone-alarm sensor + n8n + Hermes so 5 minutes after your alarm rings, your bedroom speaker reads the weather, outfit advice, and overnight research ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1wqhkrg/anyone_with_n8n_with_hermes)).
+- **SIP phone call reminders** — Trigger an actual mobile phone call via a SIP client for critical habits like daily medication ([community roundup](https://x.com/witcheer/status/2128889315950547322)).
+- **Personal daily newspaper** — Have Hermes compile your overnight cron outputs, research, and links into a morning digest (or host an archive page on your homelab and send only headlines to Telegram) ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1xpa3ft/what_have_you_done_with_hermes_agent_this_week)).
+
+**Voice, Capture & Knowledge**
+
+- **Universal "idea drop" inbox** — Drop a voice note, journal entry, Instagram Reel, or YouTube link into chat and let Hermes classify it, extract notes, and route it to the right folder ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1vm4tuh/hermes_battle_station_wednesday_show_us_what/)).
+- **One-button voice capture to Obsidian** — Wire an iPhone Action Button shortcut or an ESP32 voice recorder directly into Hermes to transcribe, structure, and file into Obsidian ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1uqu4nq/esp32_voice_recorder_hermes_obsidian)).
+- **Recovery-first homelab runbooks** — Instead of vague summaries, instruct Hermes to log every infra change in Obsidian with *symptom, exact command/file, validation result, and rollback step* ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1vvg6ul/ive_setup_hermes_and_obsidian_im_looking_for)).
+- **Staged Obsidian inbox with Git-diff review** — Let Hermes write only into an `_inbox/` folder inside your vault, run a frontmatter check, and review the Git diff before merging into permanent notes ([source](https://x.com/witcheer/status/2127455367021973700)).
+- **Read-later backlog triage** — Connect Hermes to Linkwarden or saved bookmarks to periodically summarize, tag, and clear links you never got back to ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1v81f9w/hit_me_with_your_usecases_for_hermes_agent_i_want/)).
+
+**Homelab, Hardware & Ops**
+
+- **"Hermes watches Hermes" morning diff** — Daily cron job checking upstream Hermes commits against your local install and texting a Telegram summary of breaking changes ([r/hermesagent](https://old.reddit.com/r/hermesagent/comments/1tev750/cron_kanban_workflows_how_i_use_hermes_agent_now)).
+- **Telegram Supergroup → Proxmox LXC → Mac SSH → Xcode** — Use Telegram forum topics per project to drive a homelab Hermes instance that SSHes into a Mac to run Codex/Xcode builds and ship results back to Telegram ([r/hermesagent](https://www.reddit.com/r/hermesagent/s/deuIrX2bBw)).
+- **Automated homelab resource tuning** — Have Hermes audit home servers and VPSes for DB configs, log rotation, unused Docker images, memory leaks, and CPU vs. iGPU offload (e.g., Frigate), then apply only the items you approve ([source](https://x.com/witcheer/status/2125325834529685541)).
+- **Old tablet as a Telegram-driven kitchen / ops display** — Repurpose a 2013 iPad polling a tiny local Python server controlled by Hermes over Telegram ("86 the catfish", "start a 4m wings timer") ([source](https://x.com/witcheer/status/2125612221979869485)).
+- **Free-model liveness monitor** — Morning cron fetching available free-tier models, pinging each API endpoint to verify it's actually live, and updating your fallback list ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1tfrilq/genuinely_blown_away/)).
+- **E-ink dashboard** — Push Hermes morning briefs and home metrics to a repurposed Kindle e-ink display ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1v34auv/what_are_you_use_cases_for_hermes_agent/)).
+
+**Solo Founder & Small Business**
+
+- **24/7 startup ops on an old Linux box** — Run Hermes on spare hardware over Telegram (`/bg` for fire-and-forget jobs): open stacked PRs with a second-model reviewer while keeping final merge human-only, draft emails (send blocked), flag contract red lines, and ping you to VNC in for logins/captchas ([source](https://x.com/witcheer/status/2127726907651461221)).
+- **Snap-a-photo resale pipeline** — Send a photo of an item to Hermes to identify it, research fair market value, and draft an eBay listing ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1vhfko2/what_hermesagent_setups_and_workflows_are_you)).
+- **Voice notes → field ops paperwork** — Turn spoken job-site notes (e.g., landscaping or trades) into structured job reports, material quantities, client emails, and next-day crew load lists ([community roundup](https://x.com/witcheer/status/2128889315950547322)).
+- **Local-first redaction before cloud reasoning** — Use a local model to de-identify sensitive medical or legal records on-device before handing the sanitized text to a frontier model for full report writing ([community roundup](https://x.com/witcheer/status/2128889315950547322)).
+- **Show-once browser workflow recorder** — Demonstrate a repetitive browser task once and ask Hermes to codify it into a repeatable `SKILL.md` workflow ([r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1xmutjy/how_i_use_my_hermes_agent_day_to_day_feel_free_to/)).
+
+**Long-Lived Agent Hygiene Patterns**
+
+- **Prevent skill drift on mature installs** — Pin core skills under `skills.auto_load`, turn on `/skills approval on` and `/memory approval on` for diff review, and use `hermes curator lock <skill>`, `pin`, and `rollback` so one-off fixes never corrupt working procedures ([source](https://x.com/witcheer/status/2127455367021973700)).
+- **Keep Cron, Kanban, and Workflows separate** — Use **Cron** for time/repetition, **Kanban** for work that spans sessions/specialists (one lead profile delegating only when needed), and **Workflows** for launching a fresh session with a saved prompt + skill bundle ([r/hermesagent](https://old.reddit.com/r/hermesagent/comments/1tev750/cron_kanban_workflows_how_i_use_hermes_agent_now), [multi-agent thread](https://www.reddit.com/r/hermesagent/comments/1w0xh2p/hermes_profiles_kanban_whats_the_intended)).
+- **Trust-zone separation** — Either give Hermes full terminal access on a dedicated VM/mini-PC with nothing personal on it, isolate it in Docker on a daily driver, or split profiles by trust zone with custom `approvals.smart_policy` rules ([source](https://x.com/witcheer/status/2126714988291342458)).
+
+### Product & Plugin Wishlist
+
+Recurring friction and unbuilt feature ideas surfaced in [@witcheer](https://x.com/witcheer)'s support threads and `r/hermesagent` — great candidates for upstream PRs or new plugins:
+
+- **Stale prompt-snapshot warnings** — Notify open chats when `SOUL.md`, `MEMORY.md`, or `AGENTS.md` changes mid-session (or if `SOUL.md` is placed inside a repo) and offer a one-click `hermes sessions refresh-prompts` ([source](https://x.com/witcheer/status/2130746809186394280)).
+- **Exact-string memory preservation & setup wizard** — Keep PR numbers and commit hashes intact alongside summaries, and turn `hermes memory setup` into a 3-question wizard recommending built-in, Holographic, or Honcho ([memory guide](https://x.com/witcheer/status/2129584146049913306), [bake-off](https://x.com/witcheer/status/2130308668151181646)).
+- **True isolation presets for private profiles** — Offer a container or sandbox boundary directly during `hermes profile create` since `--no-credentials` still shares the OS user and default-profile session visibility ([source](https://x.com/witcheer/status/2129991830377021673)).
+- **Guided capability picker** — Auto-route newcomers between a skill, Marketplace plugin, or MCP server based on what they're trying to add ([source](https://x.com/witcheer/status/2130354222541701222)).
+- **Zero-token cron defaults & explicit cadence prompts** — Propose `--script` / `{"wakeAgent": false}` gates for monitor jobs and ask once-vs-recurring explicitly instead of relying on the word `in` ([token burn](https://x.com/witcheer/status/2129901241199132801), [one-shot timers](https://x.com/witcheer/status/2129757792026100068)).
+- **Pre-staged source CLI updates** — Bring Desktop's 10–20s background pre-staging to source CLI installs ([source](https://x.com/witcheer/status/2130625757609066877)).
+- **Local-model tool-call probe & auto-LSP prompt** — Add a quick tool-calling sanity probe to `hermes doctor` for quantized local models, and offer `hermes lsp install` on the first coding session in a repo ([quant tests](https://x.com/witcheer/status/2130044679970566182), [LSP](https://x.com/witcheer/status/2130484576782864876)).
+- **Native rich UI cards & signed-in browser safety** — Fold core patterns from `hermes-genui` (interactive JSON blocks) and `Sidecar for Chrome` (per-site grants, approval cards, draft-only mail) into the base app ([genui](https://x.com/witcheer/status/2129629443370938538), [Sidecar](https://x.com/witcheer/status/2129946532577497121)).
+- **Auto-surface dormant features & diagnostics** — Prompt to enable Kanban when asked for a board, offer `hermes doctor` / `hermes debug share --nous` on failures, and add QR-based mobile pairing ([kanban](https://x.com/witcheer/status/2129867950807019576), [doctor](https://x.com/witcheer/status/2130844953513431102), [AGY request](https://x.com/witcheer/status/2130797516719640832)).
 - **First-party local community radar** — Ship or feature a local zero-key launch monitor modeled on `hermes-pulse` ([source](https://x.com/witcheer/status/2127772206251823575)).
 
 ---
